@@ -14,8 +14,9 @@ import java.net.URI;
 
 public class SpotifyService {
     private final String API_URL = "https://api.spotify.com/v1/search?q=artist:";
-    private final String CLIENT_ID = "6c372ce912574a7d9277e273ad0b5be2";
-    private final String CLIENT_SECRET = "d87baae9da33459aba91e165dfa180f8";
+    // Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in your environment.
+    private final String CLIENT_ID = requireEnv("SPOTIFY_CLIENT_ID");
+    private final String CLIENT_SECRET = requireEnv("SPOTIFY_CLIENT_SECRET");
 
     SpotifyApi spotifyApi = new SpotifyApi.Builder()
             .setClientId(CLIENT_ID)
@@ -52,5 +53,13 @@ public class SpotifyService {
         } catch (IOException | SpotifyWebApiException | ParseException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private static String requireEnv(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException(name + " is not set");
+        }
+        return value;
     }
 }
